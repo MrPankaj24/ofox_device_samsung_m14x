@@ -28,3 +28,6 @@ PRODUCT_BRAND := samsung
 PRODUCT_MANUFACTURER := samsung
 
 PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,device/samsung/m14x/recovery/root,recovery/root)
+
+# m14x uses 4KB kernel pages; bypass Android 16 16KB prebuilt ELF alignment check (e.g. magiskboot)
+PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
