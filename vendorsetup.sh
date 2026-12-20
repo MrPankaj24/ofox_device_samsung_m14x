@@ -49,11 +49,10 @@ if [ "$1" = "$FDEVICE" ] || [ "$AERA_BUILD_DEVICE" = "$FDEVICE" ]; then
     export AERA_USE_FSCK_EROFS_BINARY=1
     export AERA_USE_PATCHELF_BINARY=1
 
-    # Settings persistence
+    # Settings persistence (matches AERA lighthouse reference; do not combine with AERA_USE_DATA_RECOVERY_FOR_SETTINGS)
     export AERA_SETTINGS_ROOT_DIRECTORY=/data/recovery
     export AERA_MISCELLANEOUS_ROOT_DIRECTORY=/sdcard
     export AERA_ALLOW_EARLY_SETTINGS_LOAD=1
-    export AERA_USE_DATA_RECOVERY_FOR_SETTINGS=1
 
     # Root Manager (matched to 5.15 GKI kernel)
     export AERA_ENABLE_ROOT_MANAGER=1
