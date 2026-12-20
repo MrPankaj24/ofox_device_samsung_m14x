@@ -1,83 +1,61 @@
 #
-#        This file is part of the OrangeFox Recovery Project
-#        Copyright (C) 2020-2026 The OrangeFox Recovery Project
+# AERA Recovery build configuration for Samsung Galaxy M14 5G (m14x)
+# Converted from working OrangeFox vendorsetup.sh (fox12_1)
 #
 
 FDEVICE="m14x"
 
-fox_get_target_device() {
-    if echo "$BASH_SOURCE" | grep -q "/$FDEVICE/"; then
-        FOX_BUILD_DEVICE="$FDEVICE"
-    elif set | grep BASH_ARGV | grep -w "\"$FDEVICE\""; then
-        FOX_BUILD_DEVICE="$FDEVICE"
-    elif echo "${BASH_SOURCE[0]}" | grep -q "/$FDEVICE/"; then
-        FOX_BUILD_DEVICE="$FDEVICE"
-    elif echo "$0" | grep -q "$FDEVICE"; then
-        FOX_BUILD_DEVICE="$FDEVICE"
+aera_get_target_device() {
+    local chkdev=$(echo "$BASH_SOURCE" | grep -w "$FDEVICE")
+    if [ -n "$chkdev" ]; then
+        AERA_BUILD_DEVICE="$FDEVICE"
+    else
+        chkdev=$(set | grep BASH_ARGV | grep -w "$FDEVICE")
+        [ -n "$chkdev" ] && AERA_BUILD_DEVICE="$FDEVICE"
     fi
 }
 
-if [ -z "$1" ] && [ -z "$FOX_BUILD_DEVICE" ]; then
-    fox_get_target_device
+if [ -z "$1" ] && [ -z "$AERA_BUILD_DEVICE" ]; then
+    aera_get_target_device
 fi
 
-if [ "$1" = "$FDEVICE" ] || [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
+if [ "$1" = "$FDEVICE" ] || [ "$AERA_BUILD_DEVICE" = "$FDEVICE" ]; then
+    export LC_ALL="C"
+    export ALLOW_MISSING_DEPENDENCIES=true
+    export TARGET_ARCH="arm64"
 
-export TARGET_ARCH="arm64"
+    # Build identity
+    export AERA_MAINTAINER="MrPankaj24"
+    export AERA_PRODUCT_PREFIX=AERA
+    export AERA_BUILD_STATUS=Unofficial
+    export AERA_BUILD_TYPE=Beta
+    export AERA_VANILLA_BUILD=1
+    export AERA_DEFAULT_LANGUAGE="en"
+    export AERA_TARGET_DEVICES="m14x"
+    unset AERA_MAINTAINER_PATCH_VERSION
 
-export OF_MAINTAINER="KrrishJaat"
-export FOX_BUILD_TYPE=Unofficial
-export FOX_MAINTAINER_PATCH_VERSION=8
-export FOX_VANILLA_BUILD=1
+    # Shell & binaries
+    export AERA_USE_BASH_SHELL=1
+    export AERA_ASH_IS_BASH=1
+    export AERA_USE_TAR_BINARY=1
+    export AERA_USE_SED_BINARY=1
+    export AERA_USE_GREP_BINARY=1
+    export AERA_USE_XZ_UTILS=1
+    export AERA_USE_LZ4_BINARY=1
+    export AERA_USE_ZSTD_BINARY=1
+    export AERA_USE_BUSYBOX_BINARY=1
+    export AERA_USE_DATE_BINARY=1
+    export AERA_USE_UPDATED_MAGISKBOOT=1
+    export AERA_USE_FSCK_EROFS_BINARY=1
+    export AERA_USE_PATCHELF_BINARY=1
 
-export LC_ALL="C"
-export ALLOW_MISSING_DEPENDENCIES=true
-export TW_DEFAULT_LANGUAGE="en"
+    # Settings persistence
+    export AERA_SETTINGS_ROOT_DIRECTORY=/data/recovery
+    export AERA_MISCELLANEOUS_ROOT_DIRECTORY=/sdcard
+    export AERA_ALLOW_EARLY_SETTINGS_LOAD=1
+    export AERA_USE_DATA_RECOVERY_FOR_SETTINGS=1
 
-export FOX_ENABLE_APP_MANAGER=1
-export FOX_DELETE_AROMAFM=1
-
-export FOX_USE_BASH_SHELL=1
-export FOX_ASH_IS_BASH=1
-export FOX_USE_TAR_BINARY=1
-export FOX_USE_XZ_UTILS=1
-export FOX_USE_LZ4_BINARY=1
-export FOX_USE_ZSTD_BINARY=1
-export FOX_USE_BUSYBOX_BINARY=1
-export FOX_USE_DATE_BINARY=1
-export FOX_USE_NANO_EDITOR=1
-export FOX_REPLACE_TOOLBOX_GETPROP=1
-
-export FOX_USE_UPDATED_MAGISKBOOT=1
-export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=1
-export OF_USE_LZ4_COMPRESSION=1
-
-export FOX_RECOVERY_SYSTEM_PARTITION="/system"
-export FOX_RECOVERY_VENDOR_PARTITION="/vendor"
-
-export FOX_USE_DATA_RECOVERY_FOR_SETTINGS=1
-export FOX_ALLOW_EARLY_SETTINGS_LOAD=1
-
-export OF_DEFAULT_KEYMASTER_VERSION="4.1"
-
-export OF_DEVICE_WITHOUT_PERSIST=1
-
-export OF_SCREEN_H=2408
-export OF_STATUS_H=109
-export OF_STATUS_INDENT_LEFT=64
-export OF_STATUS_INDENT_RIGHT=64
-export OF_CLOCK_POS=1
-export OF_ALLOW_DISABLE_NAVBAR=0
-
-export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
-export OF_NO_TREBLE_COMPATIBILITY_CHECK=1
-export OF_ENABLE_FRP_ADDON=1
-
-export OF_FLASHLIGHT_ENABLE=1
-export OF_FL_PATH1="/sys/class/camera/flash/rear_flash"
-export OF_USE_GREEN_LED=0
-
-export OF_DONT_PATCH_ENCRYPTED_DEVICE=1
-export OF_UNBIND_SDCARD_F2FS=1
-
+    # Root Manager (matched to 5.15 GKI kernel)
+    export AERA_ENABLE_ROOT_MANAGER=1
+    export AERA_ROOT_MODULE_KERNELS=5.15
 fi

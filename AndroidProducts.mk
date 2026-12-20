@@ -17,4 +17,7 @@
 PRODUCT_MAKEFILES := \
 	$(LOCAL_DIR)/twrp_m14x.mk
 
-COMMON_LUNCH_CHOICES := twrp_m14x-eng
+COMMON_LUNCH_CHOICES := \
+	twrp_m14x-user \
+	twrp_m14x-userdebug \
+	twrp_m14x-eng

@@ -16,3 +16,6 @@
 
 # Inherit from common tree
 $(call inherit-product, device/samsung/s5e8535-common/twrp_s5e8535.mk)
+
+# AERA-specific settings
+$(call inherit-product, device/samsung/m14x/aera_m14x.mk)
