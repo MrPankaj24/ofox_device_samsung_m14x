@@ -54,7 +54,8 @@ if [ "$1" = "$FDEVICE" ] || [ "$AERA_BUILD_DEVICE" = "$FDEVICE" ]; then
     export AERA_MISCELLANEOUS_ROOT_DIRECTORY=/sdcard
     export AERA_ALLOW_EARLY_SETTINGS_LOAD=1
 
-    # Root Manager (matched to 5.15 GKI kernel)
-    export AERA_ENABLE_ROOT_MANAGER=1
-    export AERA_ROOT_MODULE_KERNELS=5.15
+    # Root Manager: AERA prebuilt offline assets do not ship kernelsu modules for 5.15.
+    # Leave disabled so package_root_modules.py does not fail on 5.15.
+    export AERA_ENABLE_ROOT_MANAGER=0
+    unset AERA_ROOT_MODULE_KERNELS
 fi
