@@ -137,8 +137,6 @@ i2c-exynos5
 acpm-mfd-bus
 i2c-dev
 i3c-hci-exynos
-exynos_mfc
-fimc-is
 gdc
 vra
 is-cis-3l6
@@ -149,7 +147,6 @@ is-cis-gc02m1
 is-cis-gc02m2
 is-actuator-gt9778
 is-flash-sm5714
-pablo-hws
 pablo-libs
 votf
 pablo-icpu
