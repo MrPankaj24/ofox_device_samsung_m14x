@@ -21,3 +21,4 @@ AERA_USE_LZ4_COMPRESSION := 1
 
 # Networking (scsc_wlan.ko + cfg80211.ko prebuilt modules already present in ramdisk)
 AERA_ENABLE_WLAN := 1
+OF_ENABLE_WLAN := 1
