@@ -26,3 +26,4 @@ AERA_NO_TREBLE_COMPATIBILITY_CHECK := 1
 # Networking (scsc_wlan.ko + cfg80211.ko prebuilt modules already present in ramdisk)
 AERA_ENABLE_WLAN := 1
 OF_ENABLE_WLAN := 1
+AERA_ENABLE_MOBILE_DATA := 1
