@@ -17,7 +17,7 @@ AERA_FL_PATH1 := /sys/class/camera/flash/rear_flash
 AERA_ENABLE_ALL_PARTITION_TOOLS := 1
 AERA_UNBIND_SDCARD_F2FS := 1
 AERA_NO_TREBLE_COMPATIBILITY_CHECK := 1
-AERA_USE_LZ4_COMPRESSION := 1
+# AERA_USE_LZ4_COMPRESSION := 1
 
 # Networking (scsc_wlan.ko + cfg80211.ko prebuilt modules already present in ramdisk)
 AERA_ENABLE_WLAN := 1
